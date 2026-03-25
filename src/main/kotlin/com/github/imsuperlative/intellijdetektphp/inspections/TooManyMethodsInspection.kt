@@ -3,7 +3,6 @@ package com.github.imsuperlative.intellijdetektphp.inspections
 import com.intellij.codeInspection.ProblemsHolder
 import com.intellij.codeInspection.options.OptPane
 import com.intellij.psi.PsiElementVisitor
-import com.jetbrains.php.lang.inspections.PhpInspection
 import com.jetbrains.php.lang.psi.elements.PhpClass
 import com.jetbrains.php.lang.psi.elements.PhpModifier
 import com.jetbrains.php.lang.psi.visitors.PhpElementVisitor
@@ -11,7 +10,7 @@ import com.jetbrains.php.lang.psi.visitors.PhpElementVisitor
 private const val DEFAULT_THRESHOLD = 15
 private const val SHORT_NAME = "PhpTooManyMethods"
 
-class TooManyMethodsInspection : PhpInspection() {
+class TooManyMethodsInspection : DetektPhpInspection() {
     @JvmField
     var threshold: Int = DEFAULT_THRESHOLD
 
@@ -26,7 +25,7 @@ class TooManyMethodsInspection : PhpInspection() {
             OptPane.checkbox("ignorePrivate", "Ignore private methods"),
         )
 
-    override fun buildVisitor(
+    override fun buildPhpVisitor(
         holder: ProblemsHolder,
         isOnTheFly: Boolean,
     ): PsiElementVisitor =

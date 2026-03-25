@@ -4,7 +4,6 @@ import com.github.imsuperlative.intellijdetektphp.util.walkFunctionBody
 import com.intellij.codeInspection.ProblemsHolder
 import com.intellij.codeInspection.options.OptPane
 import com.intellij.psi.PsiElementVisitor
-import com.jetbrains.php.lang.inspections.PhpInspection
 import com.jetbrains.php.lang.psi.elements.Method
 import com.jetbrains.php.lang.psi.elements.PhpThrowExpression
 import com.jetbrains.php.lang.psi.visitors.PhpElementVisitor
@@ -13,7 +12,7 @@ import com.jetbrains.php.lang.psi.elements.Function as PhpFunction
 private const val DEFAULT_MAX_THROW_COUNT = 2
 private const val SHORT_NAME = "PhpThrowsCount"
 
-class ThrowsCountInspection : PhpInspection() {
+class ThrowsCountInspection : DetektPhpInspection() {
     @JvmField
     var maxThrowCount: Int = DEFAULT_MAX_THROW_COUNT
 
@@ -24,7 +23,7 @@ class ThrowsCountInspection : PhpInspection() {
             OptPane.number("maxThrowCount", "Maximum throw statements", 1, 50),
         )
 
-    override fun buildVisitor(
+    override fun buildPhpVisitor(
         holder: ProblemsHolder,
         isOnTheFly: Boolean,
     ): PsiElementVisitor =

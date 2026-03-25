@@ -5,7 +5,6 @@ import com.intellij.codeInspection.ProblemsHolder
 import com.intellij.codeInspection.options.OptPane
 import com.intellij.psi.PsiElement
 import com.intellij.psi.PsiElementVisitor
-import com.jetbrains.php.lang.inspections.PhpInspection
 import com.jetbrains.php.lang.psi.elements.DoWhile
 import com.jetbrains.php.lang.psi.elements.For
 import com.jetbrains.php.lang.psi.elements.ForeachStatement
@@ -19,7 +18,7 @@ import com.jetbrains.php.lang.psi.elements.Function as PhpFunction
 private const val DEFAULT_MAX_JUMP_COUNT = 1
 private const val SHORT_NAME = "PhpLoopWithTooManyJumpStatements"
 
-class LoopWithTooManyJumpStatementsInspection : PhpInspection() {
+class LoopWithTooManyJumpStatementsInspection : DetektPhpInspection() {
     @JvmField
     var maxJumpCount: Int = DEFAULT_MAX_JUMP_COUNT
 
@@ -30,7 +29,7 @@ class LoopWithTooManyJumpStatementsInspection : PhpInspection() {
             OptPane.number("maxJumpCount", "Maximum jump statements per loop", 1, 20),
         )
 
-    override fun buildVisitor(
+    override fun buildPhpVisitor(
         holder: ProblemsHolder,
         isOnTheFly: Boolean,
     ): PsiElementVisitor =

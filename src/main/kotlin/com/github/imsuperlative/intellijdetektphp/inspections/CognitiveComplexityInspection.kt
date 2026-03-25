@@ -4,12 +4,11 @@ import com.github.imsuperlative.intellijdetektphp.util.calculateCognitiveComplex
 import com.intellij.codeInspection.ProblemsHolder
 import com.intellij.codeInspection.options.OptPane
 import com.intellij.psi.PsiElementVisitor
-import com.jetbrains.php.lang.inspections.PhpInspection
 import com.jetbrains.php.lang.psi.elements.Method
 import com.jetbrains.php.lang.psi.visitors.PhpElementVisitor
 import com.jetbrains.php.lang.psi.elements.Function as PhpFunction
 
-class CognitiveComplexityInspection : PhpInspection() {
+class CognitiveComplexityInspection : DetektPhpInspection() {
     @JvmField
     var threshold: Int = DEFAULT_THRESHOLD
 
@@ -20,7 +19,7 @@ class CognitiveComplexityInspection : PhpInspection() {
             OptPane.number("threshold", "Complexity threshold", 1, 100),
         )
 
-    override fun buildVisitor(
+    override fun buildPhpVisitor(
         holder: ProblemsHolder,
         isOnTheFly: Boolean,
     ): PsiElementVisitor =

@@ -5,14 +5,13 @@ import com.github.imsuperlative.intellijdetektphp.util.countStatements
 import com.intellij.codeInspection.ProblemsHolder
 import com.intellij.codeInspection.options.OptPane
 import com.intellij.psi.PsiElementVisitor
-import com.jetbrains.php.lang.inspections.PhpInspection
 import com.jetbrains.php.lang.psi.elements.PhpClass
 import com.jetbrains.php.lang.psi.visitors.PhpElementVisitor
 
 private const val DEFAULT_THRESHOLD = 300
 private const val SHORT_NAME = "PhpClassTooLarge"
 
-class ClassTooLargeInspection : PhpInspection() {
+class ClassTooLargeInspection : DetektPhpInspection() {
     @JvmField
     var threshold: Int = DEFAULT_THRESHOLD
 
@@ -27,7 +26,7 @@ class ClassTooLargeInspection : PhpInspection() {
             OptPane.checkbox("countByLines", "Count by lines (instead of statements)"),
         )
 
-    override fun buildVisitor(
+    override fun buildPhpVisitor(
         holder: ProblemsHolder,
         isOnTheFly: Boolean,
     ): PsiElementVisitor =

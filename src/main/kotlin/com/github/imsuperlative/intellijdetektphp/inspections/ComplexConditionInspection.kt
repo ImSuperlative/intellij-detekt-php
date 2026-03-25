@@ -6,7 +6,6 @@ import com.github.imsuperlative.intellijdetektphp.util.walkFunctionBody
 import com.intellij.codeInspection.ProblemsHolder
 import com.intellij.codeInspection.options.OptPane
 import com.intellij.psi.PsiElementVisitor
-import com.jetbrains.php.lang.inspections.PhpInspection
 import com.jetbrains.php.lang.psi.elements.Method
 import com.jetbrains.php.lang.psi.visitors.PhpElementVisitor
 import com.jetbrains.php.lang.psi.elements.Function as PhpFunction
@@ -14,7 +13,7 @@ import com.jetbrains.php.lang.psi.elements.Function as PhpFunction
 private const val DEFAULT_THRESHOLD = 3
 private const val SHORT_NAME = "PhpComplexCondition"
 
-class ComplexConditionInspection : PhpInspection() {
+class ComplexConditionInspection : DetektPhpInspection() {
     @JvmField
     var threshold: Int = DEFAULT_THRESHOLD
 
@@ -25,7 +24,7 @@ class ComplexConditionInspection : PhpInspection() {
             OptPane.number("threshold", "Maximum logical operators", 1, 20),
         )
 
-    override fun buildVisitor(
+    override fun buildPhpVisitor(
         holder: ProblemsHolder,
         isOnTheFly: Boolean,
     ): PsiElementVisitor =

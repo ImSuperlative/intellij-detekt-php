@@ -3,7 +3,6 @@ package com.github.imsuperlative.intellijdetektphp.inspections
 import com.intellij.codeInspection.ProblemsHolder
 import com.intellij.codeInspection.options.OptPane
 import com.intellij.psi.PsiElementVisitor
-import com.jetbrains.php.lang.inspections.PhpInspection
 import com.jetbrains.php.lang.psi.elements.Method
 import com.jetbrains.php.lang.psi.visitors.PhpElementVisitor
 import com.jetbrains.php.lang.psi.elements.Function as PhpFunction
@@ -12,7 +11,7 @@ private const val DEFAULT_FUNCTION_THRESHOLD = 6
 private const val DEFAULT_CONSTRUCTOR_THRESHOLD = 6
 private const val SHORT_NAME = "PhpTooManyParameters"
 
-class TooManyParametersInspection : PhpInspection() {
+class TooManyParametersInspection : DetektPhpInspection() {
     @JvmField
     var functionThreshold: Int = DEFAULT_FUNCTION_THRESHOLD
 
@@ -31,7 +30,7 @@ class TooManyParametersInspection : PhpInspection() {
             OptPane.checkbox("ignoreDefaultParameters", "Ignore parameters with default values"),
         )
 
-    override fun buildVisitor(
+    override fun buildPhpVisitor(
         holder: ProblemsHolder,
         isOnTheFly: Boolean,
     ): PsiElementVisitor =

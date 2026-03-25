@@ -5,6 +5,12 @@
 
     <depends>com.intellij.modules.platform</depends>
     <depends>com.jetbrains.php</depends>
+    <depends>com.intellij.modules.json</depends>
+
+    <extensions defaultExtensionNs="JavaScript">
+        <JsonSchema.ProviderFactory
+                implementation="com.github.imsuperlative.intellijdetektphp.config.DetektPhpJsonSchemaProviderFactory"/>
+    </extensions>
 
     <extensions defaultExtensionNs="com.intellij">
         <localInspection

@@ -1,0 +1,159 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Detekt for PHP Configuration",
+  "description": "Configuration file for the Detekt for PHP IntelliJ plugin. Place as detekt-php.json in your project root.",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "active": {
+      "type": "boolean",
+      "description": "Enable or disable this inspection"
+    },
+    "threshold": {
+      "type": "integer",
+      "description": "Maximum allowed threshold",
+      "minimum": 1
+    },
+    "globPatterns": {
+      "type": "array",
+      "description": "Glob patterns for file paths",
+      "items": { "type": "string" }
+    },
+    "ruleExcludes": {
+      "type": "object",
+      "description": "Per-rule glob patterns to exclude (additive with paths)",
+      "additionalProperties": false,
+      "properties": {
+        "CyclomaticComplexity": { "$ref": "#/$defs/globPatterns" },
+        "CognitiveComplexity": { "$ref": "#/$defs/globPatterns" },
+        "MethodTooLong": { "$ref": "#/$defs/globPatterns" },
+        "TooManyParameters": { "$ref": "#/$defs/globPatterns" },
+        "NestedBlockDepth": { "$ref": "#/$defs/globPatterns" },
+        "TooManyMethods": { "$ref": "#/$defs/globPatterns" },
+        "ClassTooLarge": { "$ref": "#/$defs/globPatterns" },
+        "ComplexCondition": { "$ref": "#/$defs/globPatterns" },
+        "LoopWithTooManyJumpStatements": { "$ref": "#/$defs/globPatterns" },
+        "ReturnCount": { "$ref": "#/$defs/globPatterns" },
+        "ThrowsCount": { "$ref": "#/$defs/globPatterns" }
+      }
+    }
+  },
+  "properties": {
+    "exclude": {
+      "type": "object",
+      "description": "File exclusion rules",
+      "additionalProperties": false,
+      "properties": {
+        "paths": {
+          "$ref": "#/$defs/globPatterns",
+          "description": "Glob patterns to exclude from all inspections"
+        },
+        "rules": { "$ref": "#/$defs/ruleExcludes" }
+      }
+    },
+    "CyclomaticComplexity": {
+      "type": "object",
+      "description": "Cyclomatic complexity inspection (McCabe's metric)",
+      "additionalProperties": false,
+      "properties": {
+        "active": { "$ref": "#/$defs/active", "default": true },
+        "threshold": { "$ref": "#/$defs/threshold", "default": 10 }
+      }
+    },
+    "CognitiveComplexity": {
+      "type": "object",
+      "description": "Cognitive complexity inspection (SonarSource metric)",
+      "additionalProperties": false,
+      "properties": {
+        "active": { "$ref": "#/$defs/active", "default": true },
+        "threshold": { "$ref": "#/$defs/threshold", "default": 15 }
+      }
+    },
+    "MethodTooLong": {
+      "type": "object",
+      "description": "Method length inspection",
+      "additionalProperties": false,
+      "properties": {
+        "active": { "$ref": "#/$defs/active", "default": true },
+        "threshold": { "$ref": "#/$defs/threshold", "default": 30 },
+        "countByLines": { "type": "boolean", "description": "Count by lines of code instead of statements", "default": true }
+      }
+    },
+    "TooManyParameters": {
+      "type": "object",
+      "description": "Parameter count inspection",
+      "additionalProperties": false,
+      "properties": {
+        "active": { "$ref": "#/$defs/active", "default": true },
+        "functionThreshold": { "$ref": "#/$defs/threshold", "description": "Maximum parameters for functions/methods", "default": 6 },
+        "constructorThreshold": { "$ref": "#/$defs/threshold", "description": "Maximum parameters for constructors", "default": 6 },
+        "ignoreDefaultParameters": { "type": "boolean", "description": "Ignore parameters with default values", "default": false }
+      }
+    },
+    "NestedBlockDepth": {
+      "type": "object",
+      "description": "Nesting depth inspection",
+      "additionalProperties": false,
+      "properties": {
+        "active": { "$ref": "#/$defs/active", "default": true },
+        "threshold": { "$ref": "#/$defs/threshold", "default": 3 }
+      }
+    },
+    "TooManyMethods": {
+      "type": "object",
+      "description": "Method count per class inspection",
+      "additionalProperties": false,
+      "properties": {
+        "active": { "$ref": "#/$defs/active", "default": false },
+        "threshold": { "$ref": "#/$defs/threshold", "default": 15 },
+        "ignorePrivate": { "type": "boolean", "description": "Ignore private methods", "default": false }
+      }
+    },
+    "ClassTooLarge": {
+      "type": "object",
+      "description": "Class size inspection",
+      "additionalProperties": false,
+      "properties": {
+        "active": { "$ref": "#/$defs/active", "default": true },
+        "threshold": { "$ref": "#/$defs/threshold", "default": 300 },
+        "countByLines": { "type": "boolean", "description": "Count by lines of code instead of statements", "default": true }
+      }
+    },
+    "ComplexCondition": {
+      "type": "object",
+      "description": "Complex condition inspection",
+      "additionalProperties": false,
+      "properties": {
+        "active": { "$ref": "#/$defs/active", "default": true },
+        "threshold": { "$ref": "#/$defs/threshold", "description": "Maximum logical operators per condition", "default": 3 }
+      }
+    },
+    "LoopWithTooManyJumpStatements": {
+      "type": "object",
+      "description": "Loop jump statement inspection",
+      "additionalProperties": false,
+      "properties": {
+        "active": { "$ref": "#/$defs/active", "default": true },
+        "maxJumpCount": { "$ref": "#/$defs/threshold", "description": "Maximum break/continue per loop", "default": 1 }
+      }
+    },
+    "ReturnCount": {
+      "type": "object",
+      "description": "Return statement count inspection",
+      "additionalProperties": false,
+      "properties": {
+        "active": { "$ref": "#/$defs/active", "default": true },
+        "maxReturnCount": { "$ref": "#/$defs/threshold", "description": "Maximum return statements per function", "default": 3 }
+      }
+    },
+    "ThrowsCount": {
+      "type": "object",
+      "description": "Throw statement count inspection",
+      "additionalProperties": false,
+      "properties": {
+        "active": { "$ref": "#/$defs/active", "default": false },
+        "maxThrowCount": { "$ref": "#/$defs/threshold", "description": "Maximum throw statements per function", "default": 2 }
+      }
+    }
+  }
+}
