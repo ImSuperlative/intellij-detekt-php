@@ -1,0 +1,30 @@
+<html>
+<body>
+Reports conditions that combine too many logical operators.
+<p>
+Complex conditions with many <code>&&</code>, <code>||</code>, <code>and</code>, or <code>or</code>
+operators are hard to understand and error-prone. They make it difficult to reason about
+when the condition is true or false.
+</p>
+<p>
+The inspection counts logical operators in each condition expression found in
+<code>if</code>, <code>elseif</code>, <code>while</code>, <code>do-while</code>,
+and ternary expressions.
+</p>
+<!-- tooltip end -->
+<p>Example:</p>
+<pre><code>
+// Warning: condition has 4 logical operators
+if ($a && $b || $c && $d || $e) {
+    ...
+}
+
+// Better: extract into named variables
+$isValid = $a && $b;
+$isFallback = $c && $d;
+if ($isValid || $isFallback || $e) {
+    ...
+}
+</code></pre>
+</body>
+</html>

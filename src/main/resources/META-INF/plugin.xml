@@ -1,15 +1,90 @@
-<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
     <id>com.github.imsuperlative.intellijdetektphp</id>
-    <name>intellij-detekt-php</name>
-    <vendor>imsuperlative</vendor>
+    <name>Detekt for PHP</name>
+    <vendor url="https://github.com/ImSuperlative">imsuperlative</vendor>
 
     <depends>com.intellij.modules.platform</depends>
-
-    <resource-bundle>messages.MyBundle</resource-bundle>
+    <depends>com.jetbrains.php</depends>
 
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.imsuperlative.intellijdetektphp.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.imsuperlative.intellijdetektphp.startup.MyProjectActivity" />
+        <localInspection
+                language="PHP"
+                groupKey="group.name.complexity"
+                bundle="messages.DetektPhpBundle"
+                shortName="PhpCyclomaticComplexity"
+                key="inspection.detekt-php.cyclomatic.complexity.display.name"
+                enabledByDefault="true"
+                level="WARNING"
+                implementationClass="com.github.imsuperlative.intellijdetektphp.inspections.CyclomaticComplexityInspection"/>
+
+        <localInspection
+                language="PHP"
+                groupKey="group.name.complexity"
+                bundle="messages.DetektPhpBundle"
+                shortName="PhpCognitiveComplexity"
+                key="inspection.detekt-php.cognitive.complexity.display.name"
+                enabledByDefault="true"
+                level="WARNING"
+                implementationClass="com.github.imsuperlative.intellijdetektphp.inspections.CognitiveComplexityInspection"/>
+
+        <localInspection
+                language="PHP"
+                groupKey="group.name.complexity"
+                bundle="messages.DetektPhpBundle"
+                shortName="PhpMethodTooLong"
+                key="inspection.detekt-php.method.too.long.display.name"
+                enabledByDefault="true"
+                level="WARNING"
+                implementationClass="com.github.imsuperlative.intellijdetektphp.inspections.MethodTooLongInspection"/>
+
+        <localInspection
+                language="PHP"
+                groupKey="group.name.complexity"
+                bundle="messages.DetektPhpBundle"
+                shortName="PhpTooManyParameters"
+                key="inspection.detekt-php.too.many.parameters.display.name"
+                enabledByDefault="true"
+                level="WARNING"
+                implementationClass="com.github.imsuperlative.intellijdetektphp.inspections.TooManyParametersInspection"/>
+
+        <localInspection
+                language="PHP"
+                groupKey="group.name.complexity"
+                bundle="messages.DetektPhpBundle"
+                shortName="PhpNestedBlockDepth"
+                key="inspection.detekt-php.nested.block.depth.display.name"
+                enabledByDefault="true"
+                level="WARNING"
+                implementationClass="com.github.imsuperlative.intellijdetektphp.inspections.NestedBlockDepthInspection"/>
+
+        <localInspection
+                language="PHP"
+                groupKey="group.name.complexity"
+                bundle="messages.DetektPhpBundle"
+                shortName="PhpTooManyMethods"
+                key="inspection.detekt-php.too.many.methods.display.name"
+                enabledByDefault="false"
+                level="WARNING"
+                implementationClass="com.github.imsuperlative.intellijdetektphp.inspections.TooManyMethodsInspection"/>
+
+        <localInspection
+                language="PHP"
+                groupKey="group.name.complexity"
+                bundle="messages.DetektPhpBundle"
+                shortName="PhpClassTooLarge"
+                key="inspection.detekt-php.class.too.large.display.name"
+                enabledByDefault="true"
+                level="WARNING"
+                implementationClass="com.github.imsuperlative.intellijdetektphp.inspections.ClassTooLargeInspection"/>
+
+        <localInspection
+                language="PHP"
+                groupKey="group.name.complexity"
+                bundle="messages.DetektPhpBundle"
+                shortName="PhpComplexCondition"
+                key="inspection.detekt-php.complex.condition.display.name"
+                enabledByDefault="true"
+                level="WARNING"
+                implementationClass="com.github.imsuperlative.intellijdetektphp.inspections.ComplexConditionInspection"/>
     </extensions>
 </idea-plugin>

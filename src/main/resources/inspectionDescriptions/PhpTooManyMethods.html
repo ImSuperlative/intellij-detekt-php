@@ -1,0 +1,29 @@
+<html>
+<body>
+Reports classes with too many methods.
+<p>
+A class with many methods likely has too many responsibilities and violates the
+Single Responsibility Principle. Large interfaces are harder to understand, test,
+and evolve without breaking changes.
+</p>
+<p>
+The inspection counts the class's own methods, excluding inherited methods.
+</p>
+<!-- tooltip end -->
+<p>Example:</p>
+<pre><code>
+// Warning: class has too many methods
+class UserService {
+    public function create() { ... }
+    public function update() { ... }
+    public function delete() { ... }
+    public function find() { ... }
+    public function validate() { ... }
+    public function sendEmail() { ... }
+    public function generateReport() { ... }
+    // ... 15+ more methods
+}
+</code></pre>
+<p>Consider splitting into smaller, more focused classes.</p>
+</body>
+</html>

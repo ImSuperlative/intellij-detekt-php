@@ -1,0 +1,29 @@
+<html>
+<body>
+Reports methods and functions that contain too many statements.
+<p>
+Long methods are harder to understand, test, and maintain. A method with many statements
+often does too much and should be broken into smaller, focused methods that each handle
+a single responsibility.
+</p>
+<p>
+The inspection counts executable statements in the function body, excluding blank lines,
+comments, and block delimiters.
+</p>
+<!-- tooltip end -->
+<p>Example:</p>
+<pre><code>
+// Warning: method has too many statements
+function processOrder($order) {
+    $this->validate($order);
+    $this->calculateTax($order);
+    $this->applyDiscount($order);
+    $this->reserveInventory($order);
+    $this->processPayment($order);
+    $this->sendConfirmation($order);
+    // ... 30+ more statements
+}
+</code></pre>
+<p>Consider extracting related statements into smaller methods.</p>
+</body>
+</html>

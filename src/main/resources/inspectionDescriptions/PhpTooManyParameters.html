@@ -1,0 +1,31 @@
+<html>
+<body>
+Reports methods and functions with too many parameters.
+<p>
+Long parameter lists make code difficult to read and call correctly. They are a common
+indicator that a function is doing too much or that related parameters should be grouped
+into a value object.
+</p>
+<p>
+The inspection supports separate thresholds for constructors and regular functions,
+since constructors often legitimately accept more parameters for dependency injection.
+</p>
+<!-- tooltip end -->
+<p>Example:</p>
+<pre><code>
+// Warning: too many parameters
+function createUser(
+    string $name,
+    string $email,
+    string $phone,
+    string $address,
+    string $city,
+    string $state,
+    string $zip,
+) { ... }
+
+// Better: use a parameter object
+function createUser(CreateUserData $data) { ... }
+</code></pre>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<html>
+<body>
+Reports methods and functions with deeply nested control structures.
+<p>
+Deep nesting makes code hard to follow because the reader must track multiple conditions
+simultaneously. Each additional nesting level increases the mental overhead required to
+understand the code.
+</p>
+<p>
+The inspection measures the maximum nesting depth of control structures such as
+<code>if</code>, <code>for</code>, <code>foreach</code>, <code>while</code>, <code>do-while</code>,
+<code>try</code>, and <code>switch</code> within a function.
+</p>
+<!-- tooltip end -->
+<p>Example:</p>
+<pre><code>
+// Warning: nesting depth is 4
+function process($items) {
+    foreach ($items as $item) {          // depth 1
+        if ($item->isActive()) {         // depth 2
+            foreach ($item->children() as $child) {  // depth 3
+                if ($child->isValid()) { // depth 4
+                    $child->process();
+                }
+            }
+        }
+    }
+}
+</code></pre>
+<p>Consider early returns, guard clauses, or extracting nested logic into separate methods.</p>
+</body>
+</html>

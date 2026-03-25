@@ -1,0 +1,32 @@
+<html>
+<body>
+Reports classes that contain too many statements across all methods.
+<p>
+Large classes are hard to understand and maintain. A high total statement count indicates
+that the class likely has too many responsibilities and should be decomposed into smaller
+classes, each with a single responsibility.
+</p>
+<p>
+The inspection sums the statement count of every method defined directly in the class,
+excluding inherited methods.
+</p>
+<!-- tooltip end -->
+<p>Example:</p>
+<pre><code>
+// Warning: class has too many statements
+class OrderProcessor {
+    public function validate($order) {
+        // 50 statements...
+    }
+    public function calculate($order) {
+        // 80 statements...
+    }
+    public function process($order) {
+        // 100 statements...
+    }
+    // total: 230+ statements
+}
+</code></pre>
+<p>Consider decomposing into smaller classes with single responsibilities.</p>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<html>
+<body>
+Reports methods and functions with cognitive complexity exceeding the configured threshold.
+<p>
+Cognitive complexity measures how difficult code is to <em>understand</em>, as opposed to
+cyclomatic complexity which measures testability. It penalizes deeply nested structures
+more than flat ones, because nesting forces the reader to hold more context in mind.
+</p>
+<p>
+Increments are added for control flow breaks (<code>if</code>, <code>for</code>, <code>while</code>,
+<code>catch</code>, etc.), with a nesting penalty applied for each level of enclosing structure.
+Sequences of logical operators (<code>&&</code>, <code>||</code>) receive a single increment
+per uninterrupted chain rather than per operator.
+</p>
+<!-- tooltip end -->
+<p>Example:</p>
+<pre><code>
+// Cognitive complexity: 7
+function example($a, $b, $c) {
+    if ($a) {              // +1
+        if ($b) {          // +2 (nested)
+            if ($c) {      // +3 (double-nested)
+                return 1;
+            }
+        }
+    }
+    return 0;              // +1
+}
+</code></pre>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<html>
+<body>
+Reports methods and functions with cyclomatic complexity exceeding the configured threshold.
+<p>
+Cyclomatic complexity counts the number of independent execution paths through a function.
+High complexity indicates that the code has too many branches and is harder to test and maintain.
+</p>
+<p>
+Each <code>if</code>, <code>elseif</code>, <code>for</code>, <code>foreach</code>, <code>while</code>,
+<code>do-while</code>, <code>case</code>, <code>catch</code>, <code>&&</code>, <code>||</code>,
+<code>and</code>, <code>or</code>, and <code>??</code> adds one to the complexity count.
+</p>
+<!-- tooltip end -->
+<p>Example:</p>
+<pre><code>
+// Complexity: 4 (1 base + if + && + catch)
+function process($value) {
+    if ($value > 0 && $value < 100) {
+        try {
+            return transform($value);
+        } catch (Exception $e) {
+            return null;
+        }
+    }
+    return $value;
+}
+</code></pre>
+</body>
+</html>
