@@ -1,0 +1,32 @@
+<html>
+<body>
+Reports loops that contain too many <code>break</code> or <code>continue</code> statements.
+<p>
+Loops with multiple jump statements are harder to read and understand.
+They should be refactored into simpler loops or extracted into separate functions.
+</p>
+<!-- tooltip end -->
+<p>Example:</p>
+<pre><code>
+// Warning: loop has 2 jump statements
+foreach ($items as $item) {
+    if ($item === null) {
+        continue;
+    }
+    if ($item->isComplete()) {
+        break;
+    }
+    process($item);
+}
+
+// Better: filter first, then process
+$items = array_filter($items);
+foreach ($items as $item) {
+    if ($item->isComplete()) {
+        break;
+    }
+    process($item);
+}
+</code></pre>
+</body>
+</html>

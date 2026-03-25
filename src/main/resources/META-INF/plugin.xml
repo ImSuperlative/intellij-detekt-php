@@ -86,5 +86,35 @@
                 enabledByDefault="true"
                 level="WARNING"
                 implementationClass="com.github.imsuperlative.intellijdetektphp.inspections.ComplexConditionInspection"/>
+
+        <localInspection
+                language="PHP"
+                groupKey="group.name.complexity"
+                bundle="messages.DetektPhpBundle"
+                shortName="PhpLoopWithTooManyJumpStatements"
+                key="inspection.detekt-php.loop.too.many.jump.statements.display.name"
+                enabledByDefault="true"
+                level="WARNING"
+                implementationClass="com.github.imsuperlative.intellijdetektphp.inspections.LoopWithTooManyJumpStatementsInspection"/>
+
+        <localInspection
+                language="PHP"
+                groupKey="group.name.complexity"
+                bundle="messages.DetektPhpBundle"
+                shortName="PhpReturnCount"
+                key="inspection.detekt-php.return.count.display.name"
+                enabledByDefault="true"
+                level="WARNING"
+                implementationClass="com.github.imsuperlative.intellijdetektphp.inspections.ReturnCountInspection"/>
+
+        <localInspection
+                language="PHP"
+                groupKey="group.name.complexity"
+                bundle="messages.DetektPhpBundle"
+                shortName="PhpThrowsCount"
+                key="inspection.detekt-php.throws.count.display.name"
+                enabledByDefault="false"
+                level="WARNING"
+                implementationClass="com.github.imsuperlative.intellijdetektphp.inspections.ThrowsCountInspection"/>
     </extensions>
 </idea-plugin>

@@ -1,6 +1,7 @@
 package com.github.imsuperlative.intellijdetektphp.inspections
 
 import com.intellij.codeInspection.ProblemsHolder
+import com.intellij.codeInspection.options.OptPane
 import com.intellij.psi.PsiElementVisitor
 import com.jetbrains.php.lang.inspections.PhpInspection
 import com.jetbrains.php.lang.psi.elements.Method
@@ -9,6 +10,7 @@ import com.jetbrains.php.lang.psi.elements.Function as PhpFunction
 
 private const val DEFAULT_FUNCTION_THRESHOLD = 6
 private const val DEFAULT_CONSTRUCTOR_THRESHOLD = 6
+private const val SHORT_NAME = "PhpTooManyParameters"
 
 class TooManyParametersInspection : PhpInspection() {
     @JvmField
@@ -19,6 +21,15 @@ class TooManyParametersInspection : PhpInspection() {
 
     @JvmField
     var ignoreDefaultParameters: Boolean = false
+
+    override fun getShortName(): String = SHORT_NAME
+
+    override fun getOptionsPane(): OptPane =
+        OptPane.pane(
+            OptPane.number("functionThreshold", "Function parameter threshold", 1, 50),
+            OptPane.number("constructorThreshold", "Constructor parameter threshold", 1, 50),
+            OptPane.checkbox("ignoreDefaultParameters", "Ignore parameters with default values"),
+        )
 
     override fun buildVisitor(
         holder: ProblemsHolder,
@@ -41,11 +52,12 @@ class TooManyParametersInspection : PhpInspection() {
         holder: ProblemsHolder,
         limit: Int,
     ) {
-        val params = if (ignoreDefaultParameters) {
-            function.parameters.filter { it.defaultValue == null }
-        } else {
-            function.parameters.toList()
-        }
+        val params =
+            if (ignoreDefaultParameters) {
+                function.parameters.filter { it.defaultValue == null }
+            } else {
+                function.parameters.toList()
+            }
         val paramCount = params.size
         if (paramCount > limit) {
             holder.registerProblem(

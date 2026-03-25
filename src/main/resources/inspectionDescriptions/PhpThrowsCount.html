@@ -1,0 +1,35 @@
+<html>
+<body>
+Reports functions with too many <code>throw</code> statements.
+<p>
+Functions with many throw statements can be harder to read and lead to confusion
+about which exceptions may be thrown. Consider consolidating validation logic
+or extracting it into a dedicated validation method.
+</p>
+<!-- tooltip end -->
+<p>Example:</p>
+<pre><code>
+// Warning: 3 throw statements
+function process(array $data): void
+{
+    if (!isset($data['name'])) {
+        throw new InvalidArgumentException('Missing name');
+    }
+    if (!isset($data['email'])) {
+        throw new InvalidArgumentException('Missing email');
+    }
+    if (!isset($data['age'])) {
+        throw new InvalidArgumentException('Missing age');
+    }
+    // ...
+}
+
+// Better: consolidate validation
+function process(array $data): void
+{
+    $this->validate($data, ['name', 'email', 'age']);
+    // ...
+}
+</code></pre>
+</body>
+</html>

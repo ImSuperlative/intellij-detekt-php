@@ -1,0 +1,27 @@
+<html>
+<body>
+Reports functions with too many <code>return</code> statements.
+<p>
+Functions with many return statements can be harder to follow and debug.
+Consider simplifying the control flow or extracting logic into separate functions.
+</p>
+<!-- tooltip end -->
+<p>Example:</p>
+<pre><code>
+// Warning: 4 return statements
+function classify(int $value): string
+{
+    if ($value < 0) {
+        return 'negative';
+    }
+    if ($value === 0) {
+        return 'zero';
+    }
+    if ($value < 10) {
+        return 'small';
+    }
+    return 'large';
+}
+</code></pre>
+</body>
+</html>
