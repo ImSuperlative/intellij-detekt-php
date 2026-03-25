@@ -3,7 +3,6 @@ package com.github.imsuperlative.intellijdetektphp.inspections
 import com.github.imsuperlative.intellijdetektphp.DetektPhpLightCodeFixture
 import com.intellij.testFramework.TestDataPath
 
-@TestDataPath("\$CONTENT_ROOT/src/test/testData")
 class ClassTooLargeInspectionTest : DetektPhpLightCodeFixture() {
     override fun setUp() {
         super.setUp()

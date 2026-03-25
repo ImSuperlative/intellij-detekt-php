@@ -19,4 +19,8 @@ class LoopWithTooManyJumpStatementsInspectionTest : DetektPhpLightCodeFixture() 
     fun testBelowThreshold() {
         myFixture.testHighlighting(true, false, true, "inspections/loopJumpStatementsBelow.php")
     }
+
+    fun testAllLoopTypes() {
+        myFixture.testHighlighting(true, false, true, "inspections/loopJumpStatementsAllLoopTypes.php")
+    }
 }
