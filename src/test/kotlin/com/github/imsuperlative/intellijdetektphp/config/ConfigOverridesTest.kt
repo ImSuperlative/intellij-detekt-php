@@ -18,8 +18,10 @@ class ConfigOverridesTest {
         @JvmField
         var enabled: Boolean = true
 
-        override fun buildVisitor(holder: ProblemsHolder, isOnTheFly: Boolean): PsiElementVisitor =
-            PsiElementVisitor.EMPTY_VISITOR
+        override fun buildVisitor(
+            holder: ProblemsHolder,
+            isOnTheFly: Boolean,
+        ): PsiElementVisitor = PsiElementVisitor.EMPTY_VISITOR
     }
 
     @Test

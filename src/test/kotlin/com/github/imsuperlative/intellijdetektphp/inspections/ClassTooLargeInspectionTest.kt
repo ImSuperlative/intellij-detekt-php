@@ -1,7 +1,6 @@
 package com.github.imsuperlative.intellijdetektphp.inspections
 
 import com.github.imsuperlative.intellijdetektphp.DetektPhpLightCodeFixture
-import com.intellij.testFramework.TestDataPath
 
 class ClassTooLargeInspectionTest : DetektPhpLightCodeFixture() {
     override fun setUp() {
