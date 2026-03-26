@@ -10,7 +10,7 @@ kotlin = "2.3.20"
 kover = "0.9.7"
 qodana = "2025.3.2"
 detekt = "1.23.7"
-ktlint = "12.1.2"
+ktlint = "14.2.0"
 
 [libraries]
 junit = { group = "junit", name = "junit", version.ref = "junit" }
